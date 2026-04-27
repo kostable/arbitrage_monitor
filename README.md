@@ -1,8 +1,21 @@
 # Raydium Constant-Product Arbitrage Monitor
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/kostable/arbitrage_monitor)
+
 Real-time arbitrage detector for Raydium's constant-product pools on Solana. Given two token mints, it discovers every CPMM and AMM v4 pool that trades the pair, polls each pool's on-chain reserves on an interval, and simulates a round-trip swap across every pool combination to surface net-profitable opportunities.
 
 This is a **monitor**, not an executor. It signals; you decide whether to trade.
+
+## Try it in your browser
+
+Click the **Open in GitHub Codespaces** badge above. Codespaces provisions a Node 20 environment, runs `npm install`, and creates a `.env` from `.env.example` automatically. Once the terminal is ready:
+
+```bash
+npm start -- EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v \
+             So11111111111111111111111111111111111111112
+```
+
+Public Solana RPC is rate-limited; for any serious run, drop a Helius/QuickNode/Triton URL into `SOLANA_RPC_URL`.
 
 ## What it does
 
